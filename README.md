@@ -88,3 +88,38 @@ This was with Claude Opus 5.6. The cost leaves out the web searches, which are b
 </tr>
 </table>
 </details>
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph browser["Your browser"]
+    page["Dottie's page<br/>chats and address stay here"]
+  end
+  subgraph local["Your computer, 127.0.0.1 only"]
+    server["server.ts<br/>checks every request"]
+    brain["brain.ts<br/>the model's two tools:<br/>search and show"]
+    code["offers.ts + money.ts<br/>prices, delivery, sorting, warnings"]
+    buy["real.ts<br/>builds the order and checks it"]
+    engine["src/checkout.ts<br/>learn, replay, repair"]
+    demo["Practice shops<br/>and the fake shop"]
+  end
+  subgraph out["The internet"]
+    ai["Your AI account<br/>Claude or OpenAI"]
+    catalog["Shopify catalog"]
+    shops["Shop pages"]
+    checkout["The shop's checkout"]
+  end
+  page <--> server
+  server --> brain
+  brain <--> ai
+  brain --> code
+  brain --> catalog
+  brain --> shops
+  server -- "only after you press Buy" --> buy
+  buy --> checkout
+  server --> engine
+  engine --> demo
+```
+
+The line that matters is **"only after you press Buy"**. The model has no tool for buying, so no web page or prompt can make it buy.
