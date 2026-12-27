@@ -279,3 +279,24 @@ The last two columns cover only the runs where the model saved a fix. The shop j
 
 > [!IMPORTANT]
 > **Read these numbers with care.** I wrote both the shops and the changes. The shops are small, clean and on the same computer, so there is no network delay and no bot protection. Real shops would be slower and fail more. The useful part is what broke.
+
+## What broke
+
+**It reported success with something extra in the order.** The first version passed all 72 runs of the first two sets, so I wrote a third set to break it. When a shop ticked an $8 gift wrap by default, replay said "ready" in 6 out of 6 shops. Every step had worked and the total was under the limit, so nothing looked wrong and the model was never asked.
+*The fix:* the plan now remembers every priced line it has seen beside the total, and a new one stops the run.
+
+**It gave up when "Oregon" became "OR".** The model never sees the shopper's details, so it could not tell that the list had only changed style. It decided the shop did not ship there. That is a real cost of hiding the details.
+*The fix:* states are matched by name or code in plain code.
+
+**A step worked but was recorded as failed.** One shop redraws its delivery options when you choose one. The click worked, the code saw an error, and the step was left out of the plan.
+*The fix:* the code checks the new page before deciding.
+
+**One of my tests tested nothing.** Replay finished the page before the new popup had opened, so it passed. I made the popup open at once, and 5 of the 6 shops then needed a repair.
+
+The first version's results are in [`results/v1`](results/v1). The unseen changes stopped being unseen after that run, so their second score is a regression check.
+
+### Engine safety
+
+- **The engine never presses a button it knows places an order.** Every click passes one check, from the model or from replay. Once card details are in, any button not known to be harmless is refused. This catches an order button labelled "Continue", which a list of bad words would miss. A button that lies about what it does still gets through, as the fake shop test shows.
+- **The model fills fields by key**, such as `cardNumber`. Code types the value and hides it wherever it appears on the page.
+- **The total must be under the shopper's limit**, read from the page by code.
