@@ -41,3 +41,50 @@ Press **Connect AI** at the top left and use your own account:
 | Claude | [API key](https://platform.claude.com/settings/keys) | Your Claude Console account. Max, Ultra and Team plans include [monthly API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) for it |
 
 The key or sign-in is kept in a file only your user can read, and goes only to the company it belongs to. **Disconnect** deletes it. There is no sign-in with a Claude plan, because [Anthropic does not allow it](https://code.claude.com/docs/en/legal-and-compliance) in other people's apps.
+
+## Five real searches
+
+Five people, five countries, all searching at the same moment on 28 December 2026. These are the real answers, not mock-ups.
+
+| Asked for | Where | Offers checked | Time | Model cost |
+|---|---|---|---|---|
+| Sony WH-1000XM5 headphones | United States, USD | 19 | 39 s | $0.04 |
+| A gift for someone who loves coffee, under £40 | United Kingdom, GBP | 22 | 55 s | $0.06 |
+| Black running shoes, size 10, under Rs 15,000 | Pakistan, PKR | 21 | 58 s | $0.06 |
+| Carry-on suitcase for a 7 day trip | UAE, AED | 36 | 70 s | $0.10 |
+| Mechanical keyboard for a quiet office | Germany, EUR | 46 | 75 s | $0.11 |
+
+This was with Claude Opus 5.6. The cost leaves out the web searches, which are billed on top.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/running-shoes.jpg" alt="Running shoes in Pakistan, priced in rupees"><br><b>Pakistan.</b> It points out that size 10 means EU 44 or 45, depending on the shop.</td>
+<td width="50%"><img src="docs/images/keyboard.jpg" alt="A quiet mechanical keyboard in Germany, priced in euros"><br><b>Germany.</b> It picks silent switches and a German key layout.</td>
+</tr>
+<tr>
+<td><img src="docs/images/coffee-gift.jpg" alt="A coffee gift box in the United Kingdom, priced in pounds"><br><b>United Kingdom.</b> An open wish with a budget.</td>
+<td><img src="docs/images/compare.jpg" alt="Headphone offers sorted by lowest total price, with used ones marked"><br><b>United States.</b> Sorted by the delivered price. Used items are marked.</td>
+</tr>
+</table>
+
+**It remembers the conversation.** The next message was "Only brand new ones in black". Dottie left out "new" pairs at $55 to $68, and said that prices that low suggest fakes.
+
+<img src="docs/images/follow-up.jpg" alt="The answer to a follow-up question, warning about suspiciously cheap listings" width="100%">
+
+<details>
+<summary><b>More screens: home, searching, an answer, connecting an AI, phone</b></summary>
+<br>
+<table>
+<tr>
+<td width="50%"><img src="docs/images/home.jpg" alt="The home page with a search bar in the middle"></td>
+<td width="50%"><img src="docs/images/searching.jpg" alt="Dottie while it is searching"></td>
+</tr>
+<tr>
+<td><img src="docs/images/headphones.jpg" alt="The full answer for the headphone search in the United States"></td>
+<td><img src="docs/images/connect.jpg" alt="The box for connecting ChatGPT, OpenAI or Claude"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/phone.jpg" alt="Three phone screens: home, answer and product"></td>
+</tr>
+</table>
+</details>
