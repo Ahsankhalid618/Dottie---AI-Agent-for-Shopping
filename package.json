@@ -1,0 +1,44 @@
+{
+  "name": "dottie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dottie, an open-source AI shopping agent. It searches real shops, compares delivered prices and fills in the order. Bring your own ChatGPT plan, Claude key or OpenAI key.",
+  "keywords": [
+    "ai-agent",
+    "shopping-agent",
+    "agentic-commerce",
+    "checkout",
+    "shopify",
+    "ucp",
+    "claude",
+    "openai",
+    "chatgpt",
+    "typescript"
+  ],
+  "author": "Ahsan Khalid (https://ahsankhalid.dev)",
+  "homepage": "https://ahsankhalid.dev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node agent/server.ts",
+    "stores": "node stores/server.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bench/run.ts",
+    "report": "node bench/report.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "jose": "^6.3.1",
+    "playwright-core": "^1.66.1",
+    "tldts": "^7.6.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
