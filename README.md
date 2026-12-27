@@ -257,3 +257,25 @@ flowchart LR
 <td width="50%"><img src="docs/images/order-placed.jpg" alt="The practice shop confirms the order"><br>The practice shop confirms the order.</td>
 </tr>
 </table>
+
+## Results
+
+466 runs with Claude Opus 5.6 at low effort, on six demo shops. No orders were placed, and no shopper details were sent to the model.
+
+| | Success | Median time | Median model cost |
+|---|---|---|---|
+| Learn a checkout from nothing | 18/18 | 17.4 s | $0.042 |
+| Replay it for different shoppers | 120/120 | 0.2 s | $0 |
+
+Then I changed the shops in 15 ways:
+
+| Set of changes | Code alone | With the model's help | Next shopper, no model | Old page still works |
+|---|---|---|---|---|
+| 6 used while building | 13/36 | 36/36 | 23/23 | 23/23 |
+| 6 not run until the first version was finished | 0/36 | 36/36 | 30/30 | 30/30 |
+| 3 written to break it | 6/18 | 18/18 | 12/12 | 12/12 |
+
+The last two columns cover only the runs where the model saved a fix. The shop judges success, not the agent: every field correct, the right total and the cheapest delivery. If the item is sold out or over the limit, stopping is the pass.
+
+> [!IMPORTANT]
+> **Read these numbers with care.** I wrote both the shops and the changes. The shops are small, clean and on the same computer, so there is no network delay and no bot protection. Real shops would be slower and fail more. The useful part is what broke.
