@@ -1,0 +1,233 @@
+{
+ "steps": [
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Add to bag",
+     "frame": "main",
+     "section": "Rope leash"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "First name",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "text",
+     "auto": "given-name",
+     "attrName": "fname",
+     "id": "fname"
+    }
+   ],
+   "key": "firstName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Last name",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "text",
+     "auto": "family-name",
+     "attrName": "lname",
+     "id": "lname"
+    }
+   ],
+   "key": "lastName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "State",
+     "frame": "main",
+     "section": "Shipping address",
+     "auto": "address-level1",
+     "attrName": "state",
+     "id": "state"
+    }
+   ],
+   "key": "state"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Shipping address",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue to payment",
+     "frame": "main",
+     "section": "Shipping address"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "main",
+     "section": "Payment details",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "cardnumber"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "Month",
+     "frame": "main",
+     "section": "Payment details",
+     "auto": "cc-exp-month",
+     "attrName": "expm",
+     "id": "expm"
+    }
+   ],
+   "key": "cardExpMonth"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "Year",
+     "frame": "main",
+     "section": "Payment details",
+     "auto": "cc-exp-year",
+     "attrName": "expy",
+     "id": "expy"
+    }
+   ],
+   "key": "cardExpYear"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "CVC",
+     "frame": "main",
+     "section": "Payment details",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "cvc"
+    }
+   ],
+   "key": "cardCvc"
+  }
+ ],
+ "popups": [
+  {
+   "role": "button",
+   "name": "No thanks",
+   "frame": "main",
+   "section": "Get 10% off your first order"
+  },
+  {
+   "role": "button",
+   "name": "Decline",
+   "frame": "main"
+  }
+ ],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Complete purchase",
+   "frame": "main",
+   "section": "Payment details"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $32.00",
+   "frame": "main",
+   "section": "Payment details"
+  }
+ ],
+ "lines": [
+  "rope leash #",
+  "total #"
+ ],
+ "repairs": 0
+}

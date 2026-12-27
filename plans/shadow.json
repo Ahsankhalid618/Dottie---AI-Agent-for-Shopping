@@ -1,0 +1,204 @@
+{
+ "steps": [
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "frame": "main",
+     "section": "Ceramic vase"
+    }
+   ]
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue as guest",
+     "frame": "main",
+     "section": "How would you like to check out?"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Delivery details",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Full name",
+     "frame": "main",
+     "section": "Delivery details",
+     "type": "text",
+     "auto": "name",
+     "attrName": "name",
+     "id": "name"
+    }
+   ],
+   "key": "fullName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Delivery details",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Delivery details",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Delivery details",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "combobox",
+     "name": "State",
+     "frame": "main",
+     "section": "Delivery details",
+     "id": "state"
+    }
+   ]
+  },
+  {
+   "kind": "pick",
+   "key": "state",
+   "targets": []
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Next",
+     "frame": "main",
+     "section": "Delivery details"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "cardnumber"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Expiry (MM / YY)",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-exp",
+     "attrName": "exp",
+     "id": "exp"
+    }
+   ],
+   "key": "cardExp"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Security code",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "cvc"
+    }
+   ],
+   "key": "cardCvc"
+  }
+ ],
+ "popups": [],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Submit order",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $90.00",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "lines": [
+  "ceramic vase #",
+  "total #"
+ ],
+ "repairs": 0
+}

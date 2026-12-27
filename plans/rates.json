@@ -1,0 +1,223 @@
+{
+ "steps": [
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Add to cart",
+     "frame": "main",
+     "section": "Desk lamp"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Full name",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "text",
+     "auto": "name",
+     "attrName": "name",
+     "id": "name"
+    }
+   ],
+   "key": "fullName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "State",
+     "frame": "main",
+     "section": "Delivery address",
+     "auto": "address-level1",
+     "attrName": "state",
+     "id": "state"
+    }
+   ],
+   "key": "state"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Phone",
+     "frame": "main",
+     "section": "Delivery address",
+     "type": "tel",
+     "auto": "tel",
+     "attrName": "phone",
+     "id": "phone"
+    }
+   ],
+   "key": "phone"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Show delivery options",
+     "frame": "main",
+     "section": "Delivery address"
+    }
+   ]
+  },
+  {
+   "kind": "cheapest",
+   "targets": []
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue to payment",
+     "frame": "main",
+     "section": "Delivery method"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "cardnumber"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Expiry (MM / YY)",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-exp",
+     "attrName": "exp",
+     "id": "exp"
+    }
+   ],
+   "key": "cardExp"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Security code",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "cvc"
+    }
+   ],
+   "key": "cardCvc"
+  }
+ ],
+ "popups": [],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Place order",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $60.00",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "lines": [
+  "desk lamp #",
+  "delivery #",
+  "total #"
+ ],
+ "repairs": 0
+}

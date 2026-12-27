@@ -1,0 +1,229 @@
+{
+ "steps": [
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Buy now",
+     "frame": "main",
+     "section": "Linen apron"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Contact",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue",
+     "frame": "main",
+     "section": "Contact"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "First name",
+     "frame": "main",
+     "section": "Delivery",
+     "type": "text",
+     "auto": "given-name",
+     "attrName": "fname",
+     "id": "fname"
+    }
+   ],
+   "key": "firstName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Last name",
+     "frame": "main",
+     "section": "Delivery",
+     "type": "text",
+     "auto": "family-name",
+     "attrName": "lname",
+     "id": "lname"
+    }
+   ],
+   "key": "lastName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Delivery",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Delivery",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "State",
+     "frame": "main",
+     "section": "Delivery",
+     "auto": "address-level1",
+     "attrName": "state",
+     "id": "state"
+    }
+   ],
+   "key": "state"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Delivery",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue",
+     "frame": "main",
+     "section": "Delivery"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "cardnumber"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Expiry (MM / YY)",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-exp",
+     "attrName": "exp",
+     "id": "exp"
+    }
+   ],
+   "key": "cardExp"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Security code",
+     "frame": "main",
+     "section": "Payment",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "cvc"
+    }
+   ],
+   "key": "cardCvc"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Review order",
+     "frame": "main",
+     "section": "Payment"
+    }
+   ]
+  }
+ ],
+ "popups": [],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Place order",
+   "frame": "main",
+   "section": "Review"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $48.00",
+   "frame": "main",
+   "section": "Review"
+  }
+ ],
+ "lines": [
+  "linen apron #",
+  "total #"
+ ],
+ "repairs": 0
+}

@@ -1,0 +1,193 @@
+{
+ "steps": [
+  {
+   "kind": "pick",
+   "key": "variant",
+   "targets": []
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Add to cart",
+     "frame": "main",
+     "section": "Merino tee"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Information",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Full name",
+     "frame": "main",
+     "section": "Information",
+     "type": "text",
+     "auto": "name",
+     "attrName": "name",
+     "id": "name"
+    }
+   ],
+   "key": "fullName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Information",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Information",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "State",
+     "frame": "main",
+     "section": "Information",
+     "auto": "address-level1",
+     "attrName": "state",
+     "id": "state"
+    }
+   ],
+   "key": "state"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Information",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Continue to payment",
+     "frame": "main",
+     "section": "Information"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "child",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "n"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Expiry (MM / YY)",
+     "frame": "child",
+     "type": "text",
+     "auto": "cc-exp",
+     "attrName": "exp",
+     "id": "e"
+    }
+   ],
+   "key": "cardExp"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Security code",
+     "frame": "child",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "c"
+    }
+   ],
+   "key": "cardCvc"
+  }
+ ],
+ "popups": [],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Pay now",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $65.00",
+   "frame": "main",
+   "section": "Payment"
+  }
+ ],
+ "lines": [
+  "merino tee #",
+  "total #"
+ ],
+ "repairs": 0
+}

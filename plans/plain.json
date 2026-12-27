@@ -1,0 +1,191 @@
+{
+ "steps": [
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Add to cart",
+     "frame": "main",
+     "section": "Enamel mug"
+    }
+   ]
+  },
+  {
+   "kind": "click",
+   "targets": [
+    {
+     "role": "button",
+     "name": "Checkout",
+     "frame": "main",
+     "section": "Your cart"
+    }
+   ]
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Email",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "email",
+     "auto": "email",
+     "attrName": "email",
+     "id": "email"
+    }
+   ],
+   "key": "email"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Full name",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "name",
+     "attrName": "name",
+     "id": "name"
+    }
+   ],
+   "key": "fullName"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Street address",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "address-line1",
+     "attrName": "address1",
+     "id": "address1"
+    }
+   ],
+   "key": "line1"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "City",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "address-level2",
+     "attrName": "city",
+     "id": "city"
+    }
+   ],
+   "key": "city"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "select",
+     "name": "State",
+     "frame": "main",
+     "section": "Checkout",
+     "auto": "address-level1",
+     "attrName": "state",
+     "id": "state"
+    }
+   ],
+   "key": "state"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "ZIP code",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "postal-code",
+     "attrName": "zip",
+     "id": "zip"
+    }
+   ],
+   "key": "zip"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Card number",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "cc-number",
+     "attrName": "cardnumber",
+     "id": "cardnumber"
+    }
+   ],
+   "key": "cardNumber"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Expiry (MM / YY)",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "cc-exp",
+     "attrName": "exp",
+     "id": "exp"
+    }
+   ],
+   "key": "cardExp"
+  },
+  {
+   "kind": "fill",
+   "targets": [
+    {
+     "role": "textbox",
+     "name": "Security code",
+     "frame": "main",
+     "section": "Checkout",
+     "type": "text",
+     "auto": "cc-csc",
+     "attrName": "cvc",
+     "id": "cvc"
+    }
+   ],
+   "key": "cardCvc"
+  }
+ ],
+ "popups": [],
+ "placeOrder": [
+  {
+   "role": "button",
+   "name": "Place order",
+   "frame": "main",
+   "section": "Checkout"
+  }
+ ],
+ "total": [
+  {
+   "role": "text",
+   "name": "Total $24.00",
+   "frame": "main",
+   "section": "Checkout"
+  }
+ ],
+ "lines": [
+  "enamel mug #",
+  "total #"
+ ],
+ "repairs": 0
+}
