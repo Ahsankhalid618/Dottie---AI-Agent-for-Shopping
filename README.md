@@ -309,3 +309,39 @@ The first version's results are in [`results/v1`](results/v1). The unseen change
 - **Speed.** A full web search took 39 to 75 seconds with five running at once. One at a time, it is about 30 seconds.
 - **It is made for one person on their own computer.** Putting it online needs accounts, rate limits, OpenAI's approval for ChatGPT plans, and your own agent profile in `AGENT_PROFILE`. It uses Shopify's example profile now.
 - **The engine has only seen demo shops.** Logins, 3-D Secure, bot checks and order buttons in other languages are not handled. An extra hidden inside the product's own price would only be caught by the price limit.
+
+# For developers
+
+```bash
+npm test                      # 77 tests, no AI account needed
+npm run typecheck
+npm run stores                # open the demo shops at http://127.0.0.1:4100
+npm run bench -- replay       # replay the saved plans, no model needed
+```
+
+The other benchmarks use the model. Set `ANTHROPIC_API_KEY` first. All of them together cost about $2.70.
+
+```bash
+npm run bench -- learn        # or dev, heldout, hard
+npm run report                # print the result tables
+node bench/traps.ts           # the fake shop table, about 3 minutes and $2
+```
+
+| Where to look | |
+|---|---|
+| [`agent/brain.ts`](agent/brain.ts) | the shopping agent's instructions and its two tools |
+| [`agent/offers.ts`](agent/offers.ts) | sorting by delivered price, and the "too cheap" warning |
+| [`agent/web.ts`](agent/web.ts) | choosing shop pages and reading their prices |
+| [`agent/real.ts`](agent/real.ts) | building and checking an order at a real shop |
+| [`src/ai.ts`](src/ai.ts) | one interface for Claude, OpenAI and ChatGPT plans |
+| [`src/checkout.ts`](src/checkout.ts) | the replay and repair loop |
+| [`src/match.ts`](src/match.ts) | finding an element again after a page change |
+| [`src/guard.ts`](src/guard.ts), [`src/pay.ts`](src/pay.ts) | the click check and the card rules |
+| [`stores/drift.ts`](stores/drift.ts) | the 15 page changes |
+| [`bench/judge.ts`](bench/judge.ts) | how a run is marked |
+
+## Licence
+
+[MIT](LICENSE), © 2026 [Ahsan Khalid](https://ahsankhalid.dev). Built with Claude Code.
+
+No connection to Shopify, OpenAI, Anthropic or OneText. The font is Instrument Sans, under the [SIL Open Font License](agent/public/font-license.txt). The ChatGPT logo belongs to OpenAI and is used only on its sign-in button. Product photos in the screenshots belong to their shops.
