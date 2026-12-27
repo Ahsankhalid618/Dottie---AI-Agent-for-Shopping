@@ -300,3 +300,12 @@ The first version's results are in [`results/v1`](results/v1). The unseen change
 - **The engine never presses a button it knows places an order.** Every click passes one check, from the model or from replay. Once card details are in, any button not known to be harmless is refused. This catches an order button labelled "Continue", which a list of bad words would miss. A button that lies about what it does still gets through, as the fake shop test shows.
 - **The model fills fields by key**, such as `cardNumber`. Code types the value and hides it wherever it appears on the page.
 - **The total must be under the shopper's limit**, read from the page by code.
+
+# What does not work yet
+
+- **Paying at a real shop is untested**, and so is the "order placed" message there. I prepared unpaid orders at four real shops and cancelled them. Three worked fully. The fourth could not be reached by the agent, so its own page opens and you fill it in.
+- **ChatGPT plans and OpenAI keys** are tested against a stand-in server, not yet with a real account.
+- **Prices in the written answer are not checked.** The offer cards get theirs from code. The text above them is the model repeating what it was given, and nothing verifies it yet.
+- **Speed.** A full web search took 39 to 75 seconds with five running at once. One at a time, it is about 30 seconds.
+- **It is made for one person on their own computer.** Putting it online needs accounts, rate limits, OpenAI's approval for ChatGPT plans, and your own agent profile in `AGENT_PROFILE`. It uses Shopify's example profile now.
+- **The engine has only seen demo shops.** Logins, 3-D Secure, bot checks and order buttons in other languages are not handled. An extra hidden inside the product's own price would only be caught by the price limit.
