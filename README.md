@@ -174,3 +174,14 @@ sequenceDiagram
 ```
 
 This path works at Shopify shops that accept orders from agents, through Shopify's [Universal Commerce Protocol](https://shopify.dev/docs/agents). At other shops, the button opens the product page.
+
+### Decisions worth knowing
+
+| Decision | Why |
+|---|---|
+| Price means **delivered** price | A shop that hides its delivery cost can never be "Best price" |
+| Very low prices are a **warning**, not a win | In my first test, a $55 "Sony WH-1000XM5" sat among others at $180 and up. Below half the usual price, an offer goes last |
+| The shop's answer is **checked** | An extra item, a second unit, a higher price or a fee is shown before you pay |
+| Colour never changes **silently** | If black is not made in size 10, it says so and does not swap in blue |
+| The AI never sees your **name or address** | They go from your browser, through the local server, to the shop you buy from |
+| Saved offers are **not trusted** | Chats live in the browser, so the server checks every offer it gets back like any other input |
