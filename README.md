@@ -123,3 +123,30 @@ flowchart TB
 ```
 
 The line that matters is **"only after you press Buy"**. The model has no tool for buying, so no web page or prompt can make it buy.
+
+### How a search works
+
+```mermaid
+sequenceDiagram
+  actor You
+  participant S as Dottie's server
+  participant M as Model
+  participant C as Shopify catalog
+  participant W as The web
+  You->>S: Black running shoes, under Rs 15,000
+  S->>M: message, country, currency
+  M->>S: search_products
+  par at the same time
+    S->>C: product search, up to 3 pages
+  and
+    S->>W: up to 4 web searches
+    S->>W: open the best 20 pages, nearby shops first
+    W-->>S: the price in each shop's own page data
+  end
+  S-->>M: offers, each with an id
+  M->>S: show_offers with ids, a reason and one pick
+  Note over S: code converts currency, adds delivery,<br/>sorts, and flags prices that look wrong
+  S-->>You: offers and a short answer
+```
+
+Dottie says who it is when it opens a page, and does not get around bot protection. Shops that block it appear under "Also sold here", with a link and no price.
