@@ -150,3 +150,27 @@ sequenceDiagram
 ```
 
 Dottie says who it is when it opens a page, and does not get around bot protection. Shops that block it appear under "Also sold here", with a link and no price.
+
+### How buying works
+
+```mermaid
+sequenceDiagram
+  actor You
+  participant S as Dottie's server
+  participant Shop
+  You->>S: press Buy
+  S->>Shop: create an unpaid order with your address
+  Shop-->>S: order, delivery options, consent boxes
+  S->>Shop: cheapest delivery, optional tracking and promos off
+  Shop-->>S: updated order
+  Note over S: is it the same item, one of it, the same price,<br/>the same currency, and no added fee?
+  S-->>You: the bill, with anything odd shown first
+  alt you go and pay
+    You->>Shop: pay on the shop's own page
+    S->>Shop: check until the order is complete
+  else you close the window
+    S->>Shop: cancel the unpaid order
+  end
+```
+
+This path works at Shopify shops that accept orders from agents, through Shopify's [Universal Commerce Protocol](https://shopify.dev/docs/agents). At other shops, the button opens the product page.
