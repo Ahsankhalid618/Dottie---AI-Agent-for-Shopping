@@ -1,6 +1,5 @@
-import { tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
-import { think, type Brain } from "../src/ai.ts";
+import { think, tool, type Brain } from "../src/ai.ts";
 import type { Link, Offer, Option, Ranked } from "./types.ts";
 import { cash, convert, minor, rates, seen } from "./money.ts";
 import { rank, type Pick } from "./offers.ts";
@@ -58,7 +57,7 @@ export async function answer(brain: Brain, message: string, history: Turn[], kno
       emit({ type: "progress", text: `Found ${found.length} ${found.length === 1 ? "offer" : "offers"} from ${shops} ${shops === 1 ? "shop" : "shops"}`, found: different.size });
       return reply(`${found.length ? found.map(line).join("\n") : "Nothing found."}${more.length ? `\n\nPrice not readable:\n${more.map((l) => `${l.id} | ${l.site} | ${l.title}`).join("\n")}` : ""}`);
     } catch (e) { return reply(`The search failed: ${(e as Error).message}`, true); }
-  }, { alwaysLoad: true, annotations: { readOnlyHint: true } });
+  }, true);
 
   const show = tool("show_offers", "Show the chosen offers to the shopper. Returns them in the order the page uses.", {
     picks: z.array(z.object({ id: z.string(), same_item: z.boolean(), reason: z.string().max(200), options: z.array(z.object({ name: z.string(), label: z.string() })).optional() })).min(1).max(10),
@@ -75,7 +74,7 @@ export async function answer(brain: Brain, message: string, history: Turn[], kno
     const rows = rank(got.flatMap((p) => { const offer = p && convert(p.offer, currency, today); return offer ? [{ ...p, offer }] : []; })); if (!rows.length) return reply(`None can be shown. ${dropped.join("; ")}`, true);
     emit({ type: "offers", offers: rows }); shown = true; const also = (more ?? []).flatMap((id) => links.get(id) ?? []); if (also.length) emit({ type: "more", links: also });
     return reply(`Shown in this order:\n${rows.map((r, i) => `${i + 1}. ${r.offer.title} at ${r.offer.seller}: ${cash(r.total, currency)}${r.shippingKnown ? " delivered" : " plus unknown delivery"}${r.best ? " (lowest delivered price)" : ""}${r.pick ? " (your pick, shown large)" : ""}${r.warning ? ` (warning: ${r.warning})` : ""}`).join("\n")}${dropped.length ? `\nLeft out: ${dropped.join("; ")}` : ""}`);
-  }, { alwaysLoad: true });
+  });
 
   const past = history.slice(-12).map((t) => `${t.role === "shopper" ? "Shopper" : "You"}: ${t.text}`).join("\n\n"), began = performance.now();
   const r = await think({ brain, name: "shop", system: SYSTEM, tools: [search, show], effort: "low", turns: 10, budget: 0.5, signal, onTurn: () => emit({ type: "start" }), onText: (text) => emit({ type: "delta", text }),

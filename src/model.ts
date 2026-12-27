@@ -1,6 +1,5 @@
-import { tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
-import { think, type Brain } from "./ai.ts";
+import { devBrain, think, tool, type Brain } from "./ai.ts";
 import type { El, Plan, Snapshot, Step, Target, Usage } from "./types.ts";
 import { Driver, Miss, canPick, pricedLines, toTarget } from "./driver.ts";
 import { find } from "./match.ts";
@@ -11,7 +10,7 @@ export type Ending =
   | { type: "resume"; step: number }
   | { type: "give_up"; reason: string };
 export interface Session { ending: Ending; steps: Step[]; popups: Target[]; usage: Usage }
-export interface ModelOptions { /** Whose account pays. Without it, the Claude Agent SDK finds the developer's own. */ brain?: Brain; model: string; effort: "low" | "medium" | "high"; log?: (line: string) => void; onPrompt?: (text: string) => void; onStep?: (what: string, key: string | undefined, label: string) => void; signal?: AbortSignal }
+export interface ModelOptions { /** Whose account pays. Without it, the developer's own does. */ brain?: Brain; model: string; effort: "low" | "medium" | "high"; log?: (line: string) => void; onPrompt?: (text: string) => void; onStep?: (what: string, key: string | undefined, label: string) => void; signal?: AbortSignal }
 
 const SYSTEM = `You operate a web checkout for a shopper, using the browser tools. Your actions are recorded and replayed later by plain code for other shoppers, so take the direct route and do not explore.
 
@@ -74,20 +73,20 @@ export async function runModel(d: Driver, o: ModelOptions, repair?: { plan: Plan
       const a = actions[done]; if (/refused/i.test(e.message)) o.onStep?.("refused", a?.key, seen.els.find((x) => x.ref === a?.ref)?.label ?? "");
       snap = await d.settle(); return reply(`${done} of ${actions.length} actions worked, then: ${e.message}\n\n${show()}`, true);
     }
-  }, { alwaysLoad: true });
+  });
 
   const finish = tool("finish", "Call on the last page, when only the order button is left. This does not press it.", {
     order_button: z.number().describe("ref of the button that would place the order"), total: z.number().describe("ref of the final order total"),
   }, async (a) => {
     try { const b = at(a.order_button), t = at(a.total), amount = d.finalCheck(snap, b, t); ending = { type: "finish", button: toTarget(b), total: toTarget(t), amount, lines: pricedLines(snap) }; return reply("Finished. Stop here."); }
     catch (e) { if (!(e instanceof Miss)) throw e; return reply(e.message, true); }
-  }, { alwaysLoad: true });
+  });
 
-  const giveUp = tool("give_up", "Call when the product cannot be bought.", { reason: z.string() }, async ({ reason }) => { ending = { type: "give_up", reason }; return reply("Stopped."); }, { alwaysLoad: true });
+  const giveUp = tool("give_up", "Call when the product cannot be bought.", { reason: z.string() }, async ({ reason }) => { ending = { type: "give_up", reason }; return reply("Stopped."); });
   const resume = tool("resume", "Hand back to the recorded plan.", { step: z.number().int() }, async ({ step }) => {
     if (step < repair!.at || step > repair!.plan.steps.length) return reply(`Choose a step from ${repair!.at} to ${repair!.plan.steps.length}.`, true);
     ending = { type: "resume", step }; return reply("Handed back. Stop here.");
-  }, { alwaysLoad: true });
+  });
 
   const keys = `Shopper keys you can use: ${Object.keys(d.shopper).join(", ")}`;
   const prompt = repair
@@ -95,7 +94,7 @@ export async function runModel(d: Driver, o: ModelOptions, repair?: { plan: Plan
     : `${keys}\n\n${show()}`;
   o.onPrompt?.(prompt);
 
-  const r = await think({ brain: o.brain ?? { kind: "local", model: o.model }, name: "browser", system: SYSTEM, prompt, tools: repair ? [act, finish, giveUp, resume] : [act, finish, giveUp], effort: o.effort, turns: 30, budget: 1, signal: o.signal });
+  const r = await think({ brain: o.brain ?? devBrain(o.model), name: "browser", system: SYSTEM, prompt, tools: repair ? [act, finish, giveUp, resume] : [act, finish, giveUp], effort: o.effort, turns: 30, budget: 1, signal: o.signal });
   const usage: Usage = { calls: r.turns, ms: 0, costUsd: r.costUsd, inputTokens: r.inputTokens, outputTokens: r.outputTokens }, problem = r.problem ?? "";
   usage.ms = performance.now() - started;
   return { ending: ending ?? { type: "give_up", reason: `The model stopped without an answer. ${problem}` }, steps, popups, usage };

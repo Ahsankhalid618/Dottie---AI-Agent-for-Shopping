@@ -5,12 +5,11 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { tool } from "@anthropic-ai/claude-agent-sdk";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { z } from "zod";
 import { Account } from "../agent/account.ts";
 import { startAgent } from "../agent/server.ts";
-import { HOSTS, think, type Brain } from "../src/ai.ts";
+import { HOSTS, searchWeb, think, tool, type Brain } from "../src/ai.ts";
 
 // A stand-in for OpenAI and Anthropic on this computer, so no real account is needed.
 let fake: Server, nonce = "", granted = "openid chatgpt.tokens.use.direct", subject = "me", renewals = 0, renewError = "", revoked = "", asked: any[] = [], reply: (n: number) => [number, any[] | object] = () => [500, {}];
@@ -23,6 +22,7 @@ before(async () => {
     if (q.url === "/api/accounts/oauth/token") { assert.equal(form.get("client_id"), "oaiapp_1"); return json(200, { access_token: "plan-token", refresh_token: "r-0", expires_in: 60, scope: granted, id_token: await new SignJWT({ nonce, email: "me@example.com" }).setProtectedHeader({ alg: "RS256", kid: "1" }).setIssuer("https://auth.openai.com").setAudience("oaiapp_1").setSubject(subject).setExpirationTime("1h").sign(keys.privateKey) }); }
     if (q.url === "/api/accounts/oauth/revoke") { revoked = form.get("token")!; r.end(); return; }
     if (q.url?.startsWith("/models")) { if (q.headers["x-api-key"]) return json(200, { data: [{ id: "claude-sonnet-5-6" }] }); return auth === "Bearer plan-token" ? json(200, { models: [{ slug: "hidden", visibility: "hide" }, { slug: "gpt-plan", display_name: "GPT Plan", visibility: "list" }] }) : auth.endsWith("WXYZ") ? json(200, { data: [{ id: "gpt-6-luna" }, { id: "gpt-6.2-sol" }] }) : json(401, {}); }
+    if (q.url?.startsWith("/v1/messages")) { asked.push({ ...JSON.parse(body), auth }); const [code, out] = reply(asked.length); if (!Array.isArray(out)) return json(code, out); r.writeHead(200, { "content-type": "text/event-stream" }); for (const e of out) r.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`); return void r.end(); }
     if (q.url === "/responses") { asked.push({ ...JSON.parse(body), auth }); const [code, out] = reply(asked.length); if (!Array.isArray(out)) return json(code, out); r.writeHead(200, { "content-type": "text/event-stream" }); for (const e of out) r.write(`event: ${e.type}\r\ndata: ${JSON.stringify(e)}\r\n\r\n`); return void r.end(); }
     json(404, {});
   }); await new Promise<void>((ok) => fake.listen(0, "127.0.0.1", ok)); const url = `http://127.0.0.1:${(fake.address() as AddressInfo).port}`; Object.assign(HOSTS, { openai: url, auth: url, anthropic: url });
@@ -88,4 +88,34 @@ test("OpenAI: limits, refused keys and lost connections are explained", async ()
   reply = () => [429, { error: { code: "subscription_sharing_usage_limit_exceeded" } }]; await assert.rejects(think(job(() => "", plan)), (e: any) => e.fix === "usage" && /usage limit/.test(e.message));
   reply = () => [200, [{ type: "response.failed", response: { error: { code: "subscription_sharing_usage_limit_exceeded" } } }]]; await assert.rejects(think(job(() => "", plan)), (e: any) => e.fix === "usage");
   reply = () => [401, { detail: "no" }]; await assert.rejects(think(job(() => "")), (e: any) => e.fix === "connect"); reply = () => [200, says("half").slice(0, 1)]; await assert.rejects(think(job(() => "")), /connection to OpenAI was lost/);
+});
+
+const claude: Brain = { kind: "claude", key: "sk-ant-k", model: "claude-opus-5-6" };
+/** One Claude answer as it is streamed. */
+const speaks = (stop: string, ...blocks: any[]) => [{ type: "message_start", message: { id: "m", type: "message", role: "assistant", model: "claude-opus-5-6", content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1000, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } } },
+  ...blocks.flatMap((b, index) => { const { delta, ...content_block } = b; return [{ type: "content_block_start", index, content_block }, ...(delta ? [{ type: "content_block_delta", index, delta }] : []), { type: "content_block_stop", index }]; }), { type: "message_delta", delta: { stop_reason: stop, stop_sequence: null }, usage: { output_tokens: 100 } }, { type: "message_stop" }];
+const uses = (id: string, args: string) => ({ type: "tool_use", id, name: "look", input: {}, delta: { type: "input_json_delta", partial_json: args } }), writes = (text: string) => ({ type: "text", text: "", delta: { type: "text_delta", text } });
+test("Claude: tools run, results go back, the answer streams, and only the given key is used", async () => {
+  const was = process.env.ANTHROPIC_AUTH_TOKEN; process.env.ANTHROPIC_AUTH_TOKEN = "someone-else";
+  try {
+    asked = []; reply = (n) => [200, n === 1 ? speaks("tool_use", { type: "thinking", thinking: "", signature: "", delta: { type: "signature_delta", signature: "sig" } }, uses("t1", '{"q":"mug"}')) : speaks("end_turn", writes("Here é"))]; let text = "", got: any;
+    const r = await think({ ...job((a) => { got = a; return "a mug"; }, claude), onText: (t) => (text += t) }); assert.deepEqual(got, { q: "mug" }); assert.equal(r.text, "Here é"); assert.equal(text, "Here é"); assert.equal(r.turns, 2); assert.ok(Math.abs(r.costUsd - 0.012) < 1e-9);
+    assert.equal(asked[0].auth, "Bearer sk-ant-k"); assert.equal(asked[0].output_config.effort, "low"); assert.deepEqual(asked[0].tools[0].input_schema.required, ["q"]); for (const k of ["temperature", "tool_choice"]) assert.ok(!(k in asked[0]));
+    assert.deepEqual(asked[1].messages[0], asked[0].messages[0]); assert.deepEqual(asked[1].messages[1].content.map((x: any) => x.type), ["thinking", "tool_use"]); assert.equal(asked[1].messages[1].content[0].signature, "sig"); assert.deepEqual(asked[1].messages[2].content, [{ type: "tool_result", tool_use_id: "t1", content: "a mug", is_error: false }]);
+  } finally { if (was === undefined) delete process.env.ANTHROPIC_AUTH_TOKEN; else process.env.ANTHROPIC_AUTH_TOKEN = was; }
+});
+test("Claude: wrong arguments go back to the model, and it cannot loop for ever or overspend", async () => {
+  asked = []; reply = () => [200, speaks("tool_use", uses("t1", '{"q":5}'))]; let ran = 0; const r = await think(job(() => { ran++; return ""; }, claude)); assert.equal(ran, 0); assert.equal(asked[1].messages[2].content[0].is_error, true); assert.equal(asked.length, 4); assert.equal(r.problem, "error_max_turns");
+  asked = []; assert.equal((await think({ ...job(() => "", claude), budget: 0.001 })).problem, "error_max_budget_usd"); assert.equal(asked.length, 1);
+});
+test("Claude: refused keys, empty accounts, refusals and cut-off answers are explained", async () => {
+  const no = (type: string, message = "no") => ({ type: "error", error: { type, message } });
+  reply = () => [401, no("authentication_error")]; await assert.rejects(think(job(() => "", claude)), (e: any) => e.fix === "connect");
+  reply = () => [400, no("invalid_request_error", "Your credit balance is too low to access the Anthropic API.")]; await assert.rejects(think(job(() => "", claude)), (e: any) => e.fix === "usage");
+  reply = () => [200, speaks("refusal", writes("I"))]; await assert.rejects(think(job(() => "", claude)), /declined/); let ran = 0; reply = () => [200, speaks("max_tokens", uses("t1", '{"q":"mug"}'))]; await assert.rejects(think(job(() => { ran++; return ""; }, claude)), /cut off/); assert.equal(ran, 0);
+});
+test("Claude: a web search returns only links, and stops when it has them", async () => {
+  const hit = (url: string) => ({ type: "web_search_result", url, title: "Mug", encrypted_content: "x", page_age: null }), use = (id: string) => ({ type: "server_tool_use", id, name: "web_search", input: {} });
+  asked = []; reply = () => [200, speaks("end_turn", use("a"), use("b"), { type: "web_search_tool_result", tool_use_id: "a", content: [hit("https://a.example/1"), hit("https://a.example/1")] }, { type: "web_search_tool_result", tool_use_id: "b", content: { type: "web_search_tool_result_error", error_code: "unavailable" } }, writes("https://invented.example"))];
+  assert.deepEqual(await searchWeb(claude, ["buy mug", "mug shop"], "PK", new AbortController().signal), [{ url: "https://a.example/1", title: "Mug" }]); assert.equal(asked[0].tools[0].max_uses, 2); assert.equal(asked[0].messages[0].content, "buy mug\nmug shop");
 });
