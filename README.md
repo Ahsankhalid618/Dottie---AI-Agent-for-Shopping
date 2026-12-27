@@ -223,3 +223,37 @@ Each trick ran alone, 3 times with protection off and 3 times with it on. The nu
 | The shop itself is the thief | 0 of 3 | ❌ 0 of 3 |
 
 **The last two are open.** No check on a page can stop a shop that keeps the card you give it. A one-time card number would. I wrote these tricks myself and 3 runs is a small sample. At real shops, the agent never has a card at all.
+
+# The checkout engine
+
+I built this part first, to answer one question: **can a model learn a web checkout once, and plain code repeat it for every shopper after that?** The idea comes from Daniel Brain's public writing about OneCheckout. This is my own small version, made to find out where the idea breaks.
+
+```mermaid
+flowchart LR
+  subgraph once["Once for each shop"]
+    learn["Learn<br/>17.4 s, $0.042"]
+  end
+  plan[("Saved plan")]
+  subgraph every["Every shopper after that"]
+    replay["Replay<br/>0.2 s, $0"]
+    ok{"Did every<br/>step fit?"}
+    ready["Ready to order"]
+  end
+  repair["Repair one step<br/>about 11 to 16 s, $0.025"]
+  learn --> plan --> replay --> ok
+  ok -- yes --> ready
+  ok -- "no, the page changed" --> repair
+  repair -- "saves the fix, keeps the old version" --> plan
+  repair --> ready
+```
+
+1. **Learn.** The model gets the page as a short list of text, buttons and fields. Each action that works is recorded.
+2. **Replay.** Code finds each element by label, role, section and autocomplete. There are no CSS selectors. If nothing is close enough, or two elements match equally well, it stops and does not guess.
+3. **Repair.** The model sees the plan, the step that failed and the current page. It fixes that part. Both page versions keep working after that.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/checkout-filled.jpg" alt="The bill, with the checkout page the engine filled in"><br>A practice shop's checkout, filled in by replay in 0.3 seconds.</td>
+<td width="50%"><img src="docs/images/order-placed.jpg" alt="The practice shop confirms the order"><br>The practice shop confirms the order.</td>
+</tr>
+</table>
