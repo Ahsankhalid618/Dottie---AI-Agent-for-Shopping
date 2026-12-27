@@ -19,18 +19,17 @@ Made by **[Ahsan Khalid](https://ahsankhalid.dev)** · [Website](https://ahsankh
 - **The model picks. Code does the money.** The model only passes offer ids. Prices, delivery, sorting and warnings come from plain code, so a price cannot be hallucinated into an offer. The short text above the offers is written by the model.
 - **It learns a checkout once, then replays it without a model.** Learning took 17 seconds and $0.04. Replaying took 0.2 seconds and $0. When the page changes, the model fixes only the step that broke. This runs on six demo shops in this repo.
 - **You can attack it.** A fake shop tries nine tricks to steal the card or sneak in a charge, live on screen. Two of them still win, and they are listed below.
-- **It is small.** About 1,700 lines of TypeScript for the agent and the engine, run directly by Node with no build step, and 77 tests that need no AI account.
+- **It is small.** About 1,700 lines of TypeScript for the agent and the engine, run directly by Node with no build step, and 81 tests that need no AI account.
 
 ## Run it
 
-You need Node 24.2 or later, and Google Chrome for the two test sections.
+One command downloads it, installs it and opens it in your browser:
 
 ```bash
-git clone https://github.com/Ahsankhalid618/Dottie---AI-Agent-for-Shopping.git dottie
-cd dottie
-npm install
-npm start        # http://127.0.0.1:4200
+git clone --depth 1 https://github.com/Ahsankhalid618/Dottie---AI-Agent-for-Shopping.git dottie && cd dottie && npm ci --omit=dev && npm start
 ```
+
+You need Node 24.2 or later. The two test sections also use Google Chrome. The download is about 15 MB. Next time, `npm start` in that folder is enough.
 
 Press **Connect AI** at the top left and use your own account:
 
@@ -260,7 +259,7 @@ flowchart LR
 
 ## Results
 
-466 runs with Claude Opus 5.6 at low effort, on six demo shops. No orders were placed, and no shopper details were sent to the model.
+466 runs with Claude Opus 5.6 at low effort, through the Claude Agent SDK, on six demo shops. No orders were placed, and no shopper details were sent to the model.
 
 | | Success | Median time | Median model cost |
 |---|---|---|---|
@@ -304,7 +303,7 @@ The first version's results are in [`results/v1`](results/v1). The unseen change
 # What does not work yet
 
 - **Paying at a real shop is untested**, and so is the "order placed" message there. I prepared unpaid orders at four real shops and cancelled them. Three worked fully. The fourth could not be reached by the agent, so its own page opens and you fill it in.
-- **ChatGPT plans and OpenAI keys** are tested against a stand-in server, not yet with a real account.
+- **ChatGPT plans, OpenAI keys and Claude keys** are tested against a stand-in server, not yet with a real account. My own runs and the searches above used Claude through the Claude Agent SDK. Dottie now calls Claude's API directly, because that package adds more than 300 MB.
 - **Prices in the written answer are not checked.** The offer cards get theirs from code. The text above them is the model repeating what it was given, and nothing verifies it yet.
 - **Speed.** A full web search took 39 to 75 seconds with five running at once. One at a time, it is about 30 seconds.
 - **It is made for one person on their own computer.** Putting it online needs accounts, rate limits, OpenAI's approval for ChatGPT plans, and your own agent profile in `AGENT_PROFILE`. It uses Shopify's example profile now.
@@ -313,7 +312,8 @@ The first version's results are in [`results/v1`](results/v1). The unseen change
 # For developers
 
 ```bash
-npm test                      # 77 tests, no AI account needed
+npm ci                        # adds TypeScript for the type check
+npm test                      # 81 tests, no AI account needed
 npm run typecheck
 npm run stores                # open the demo shops at http://127.0.0.1:4100
 npm run bench -- replay       # replay the saved plans, no model needed
